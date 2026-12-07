@@ -10,8 +10,11 @@ export function formatPrice(price: number) {
   return new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(price);
 }
 
+// Photos are served by the published site, which has permission to read the private storage.
+const IMAGE_ORIGIN = (import.meta.env.VITE_CATALOG_IMAGE_ORIGIN as string | undefined) ?? "https://tecnopro-digital-care.lovable.app";
+
 export function publicImageUrl(path: string) {
-  return `/api/public/catalog-image?path=${encodeURIComponent(path)}`;
+  return `${IMAGE_ORIGIN}/api/public/catalog-image?path=${encodeURIComponent(path)}`;
 }
 
 // Public catalog: only available models (enforced by database rules); photos go through an
