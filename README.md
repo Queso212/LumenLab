@@ -1,29 +1,44 @@
-# Welcome to your Lovable project
+# Lumen Lab
 
-This project was built with [Lovable](https://lovable.dev).
+Sitio web de servicios tecnológicos e impresión 3D, con catálogo público y panel de administración.
 
-## Build with Lovable
+## Requisitos
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- Node.js 22.12 o superior
+- Bun 1.3 o superior
+- Una base de datos PostgreSQL compatible con las variables de entorno incluidas en `.env.example`
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Ejecutar en local
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+bun install
+cp .env.example .env
+# Completa las variables de .env
+bun run dev
 ```
 
-## Built with
+Abre `http://localhost:3000`.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Compilar para producción
+
+```bash
+bun run build
+bun run start
+```
+
+El servidor de producción queda disponible en el puerto `3000`. Puedes cambiarlo con la variable `PORT`.
+
+## Pruebas
+
+```bash
+bun run test
+```
+
+## Estructura principal
+
+- `src/routes`: páginas, acceso, catálogo y panel.
+- `src/components`: animaciones y escenas interactivas.
+- `src/assets`: logotipos e imágenes locales.
+- `drizzle/migrations`: estructura y permisos de la base de datos.
+
+La primera cuenta registrada recibe permisos de administración. El panel está en `/panel` y el acceso en `/auth`.
