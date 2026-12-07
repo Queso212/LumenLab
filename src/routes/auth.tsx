@@ -31,17 +31,22 @@ function AuthPage() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true); setMsg("");
-    if (mode === "in") {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) setMsg("Correo o contraseña incorrectos.");
-      else navigate({ to: "/panel" });
-    } else {
-      const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/panel` } });
-      if (error) setMsg(error.message);
-      else if (data.session) navigate({ to: "/panel" });
-      else setMsg("Revisa tu correo para confirmar la cuenta y luego inicia sesión.");
+    try {
+      if (mode === "in") {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) setMsg(error.message.includes("confirm") ? "Confirma tu correo antes de entrar." : "Correo o contraseña incorrectos.");
+        else navigate({ to: "/panel" });
+      } else {
+        const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/panel` } });
+        if (error) setMsg(error.message);
+        else if (data.session) navigate({ to: "/panel" });
+        else setMsg("Revisa tu correo para confirmar la cuenta y luego inicia sesión.");
+      }
+    } catch {
+      setMsg("No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.");
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   }
 
   return (
